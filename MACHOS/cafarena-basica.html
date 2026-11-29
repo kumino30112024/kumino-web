@@ -705,8 +705,13 @@
   let selectedSize = null;
   let selectedColor = colorOptions.length === 1 ? colorOptions[0].dataset.kuminoColor : null;
   function update() {
-    const ready = Boolean(selectedSize && selectedColor);
+    const unavailableCombination = Boolean(selectedSize && selectedSize.size === '1' && selectedColor === 'Celeste');
+    const ready = Boolean(selectedSize && selectedColor && !unavailableCombination);
     add.disabled = !ready;
+    if (unavailableCombination) {
+      status.textContent = 'Talla 1 agotada en color Celeste. Elige Rosado u otra talla.';
+      return;
+    }
     if (ready) {
       add.dataset.size = selectedSize.size;
       add.dataset.regularPrice = selectedSize.regular;
@@ -720,6 +725,10 @@
   sizeCards.forEach(card => {
     card.addEventListener('click', () => {
       if (card.dataset.kuminoSoldout === 'true') return;
+      if (card.dataset.kuminoSize === '1' && selectedColor === 'Celeste') {
+        status.textContent = 'Talla 1 agotada en color Celeste. Elige Rosado u otra talla.';
+        return;
+      }
       sizeCards.forEach(item => { item.classList.remove('kumino-selected'); item.setAttribute('aria-pressed','false'); });
       card.classList.add('kumino-selected'); card.setAttribute('aria-pressed','true');
       selectedSize = { size: card.dataset.kuminoSize, regular: card.dataset.regularPrice, promo: card.dataset.promoPrice };
@@ -731,6 +740,13 @@
     option.addEventListener('click', () => {
       selectedColor = option.dataset.kuminoColor;
       colorOptions.forEach(item => { item.classList.toggle('kumino-color-selected',item===option); item.setAttribute('aria-pressed',String(item===option)); });
+      if (selectedSize && selectedSize.size === '1' && selectedColor === 'Celeste') {
+        selectedSize = null;
+        sizeCards.forEach(item => { item.classList.remove('kumino-selected'); item.setAttribute('aria-pressed','false'); });
+        status.textContent = 'Talla 1 agotada en color Celeste. Elige Rosado u otra talla.';
+        add.disabled = true;
+        return;
+      }
       update();
     });
     option.addEventListener('keydown', event => { if ((event.key==='Enter'||event.key===' ') && option.tagName!=='BUTTON') { event.preventDefault(); option.click(); } });
