@@ -406,6 +406,8 @@
     position: relative;
     z-index: 20;
     width: 100%;
+    /* El encabezado principal es fixed: reservamos su altura para que no tape la cinta. */
+    margin-top: 82px;
     height: 66px;
     display: flex;
     align-items: center;
@@ -455,6 +457,7 @@
 }
 @media (max-width: 768px) {
     .kumino-promo-marquee {
+        margin-top: 72px;
         height: 52px;
     }
     .kumino-promo-marquee-group,
