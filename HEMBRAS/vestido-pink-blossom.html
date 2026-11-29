@@ -594,14 +594,17 @@
         Tallas y precios
        </h3>
        <div class="tallas-precios">
-        <!-- TALLA 1: DISPONIBLE -->
-        <div aria-pressed="false" data-kumino-size="1" data-kumino-soldout="false" data-promo-price="41" data-regular-price="41" role="button" tabindex="0">
-         <span>
+        <!-- TALLA 1: AGOTADO -->
+        <div aria-disabled="true" aria-pressed="false" data-kumino-size="1" data-kumino-soldout="true" data-promo-price="41" data-regular-price="41" role="button" style="opacity: 0.55;" tabindex="-1">
+         <del>
           Talla 1
-         </span>
-         <strong>
+         </del>
+         <strong style="text-decoration: line-through;">
           S/ 41
          </strong>
+         <small style="display: block; color: #e88991; font-weight: 700; margin-top: 4px;">
+          AGOTADO
+         </small>
         </div>
         <!-- TALLA 2: DISPONIBLE -->
         <div aria-pressed="false" data-kumino-size="2" data-kumino-soldout="false" data-promo-price="43" data-regular-price="43" role="button" tabindex="0">
