@@ -833,6 +833,89 @@
   .header.header-navidad .btn-contacto { padding: 9px 10px !important; font-size: 11px !important; }
 }
 </style>
+<style id="kumino-promo-marquee-styles">
+.kumino-promo-marquee {
+    position: sticky;
+    top: 82px;
+    z-index: 1000;
+    width: 100%;
+    /* El encabezado principal es fixed: reservamos su altura para que no tape la cinta. */
+    margin-top: 82px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #000000;
+    color: #FFD43B;
+    border-top: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    box-sizing: border-box;
+}
+.kumino-promo-marquee-track {
+    display: flex;
+    width: max-content;
+    flex: 0 0 auto;
+    animation: kumino-promo-move-right 22s linear infinite;
+    will-change: transform;
+}
+.kumino-promo-marquee-group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 58px;
+    padding-right: 58px;
+    white-space: nowrap;
+}
+.kumino-promo-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 58px;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(19px, 2.15vw, 31px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: .35px;
+    text-transform: uppercase;
+}
+.kumino-promo-marquee-arrow {
+    color: #FFD43B;
+    font-family: Arial, sans-serif;
+    font-size: 1.35em;
+    font-weight: 900;
+    line-height: .8;
+}
+@keyframes kumino-promo-move-right {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+}
+@media (max-width: 768px) {
+    .kumino-promo-marquee {
+        top: 72px;
+        margin-top: 72px;
+        height: 52px;
+    }
+    .kumino-promo-marquee-group,
+    .kumino-promo-marquee-item {
+        gap: 30px;
+    }
+    .kumino-promo-marquee-group {
+        padding-right: 30px;
+    }
+    .kumino-promo-marquee-item {
+        font-size: 17px;
+        letter-spacing: .1px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kumino-promo-marquee-track {
+        animation: none;
+        transform: none;
+    }
+    .kumino-promo-marquee-group[aria-hidden="true"] {
+        display: none;
+    }
+}
+</style>
 </head>
 <body>
 <header class="header header-navidad">
@@ -850,6 +933,34 @@
     </div>
     <div class="nav-decor nav-decor-der" aria-hidden="true"><span>✨</span><span>🎁</span><span>🌿</span></div>
 </header>
+
+<div class="kumino-promo-marquee" id="kumino-promo-marquee"
+     role="region" aria-label="Promoción: 40% de descuento en la segunda prenda">
+    <div class="kumino-promo-marquee-track">
+        <div class="kumino-promo-marquee-group">
+            <span class="kumino-promo-marquee-item">
+                <span class="kumino-promo-marquee-arrow" aria-hidden="true">»</span>
+                40% DCTO. EN LA SEGUNDA PRENDA
+                <span class="kumino-promo-marquee-arrow" aria-hidden="true">»</span>
+            </span>
+            <span class="kumino-promo-marquee-item">
+                40% DCTO. EN LA SEGUNDA PRENDA
+                <span class="kumino-promo-marquee-arrow" aria-hidden="true">»</span>
+            </span>
+        </div>
+        <div class="kumino-promo-marquee-group" aria-hidden="true">
+            <span class="kumino-promo-marquee-item">
+                <span class="kumino-promo-marquee-arrow">»</span>
+                40% DCTO. EN LA SEGUNDA PRENDA
+                <span class="kumino-promo-marquee-arrow">»</span>
+            </span>
+            <span class="kumino-promo-marquee-item">
+                40% DCTO. EN LA SEGUNDA PRENDA
+                <span class="kumino-promo-marquee-arrow">»</span>
+            </span>
+        </div>
+    </div>
+</div>
 <div class="kumino-menu-backdrop" id="kumino-menu-backdrop" aria-hidden="true"></div>
 <aside class="kumino-mobile-drawer" id="kumino-mobile-drawer" role="dialog" aria-modal="true" aria-label="Menú de navegación KÚMINO" aria-hidden="true">
   <div class="kumino-drawer-header"><div class="kumino-drawer-brand"><img src="../isotipo-kumino.png" alt="" aria-hidden="true"><span>KÚMINO</span></div><button class="kumino-drawer-close" type="button" aria-label="Cerrar menú">×</button></div>
