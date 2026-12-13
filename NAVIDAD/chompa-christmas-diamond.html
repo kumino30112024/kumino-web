@@ -815,30 +815,46 @@ body {
         </div>
       </section>
 
-      <section class="navidad-producto-seccion">
-        <h2>Tallas y precios</h2>
-        <div class="navidad-tallas-precios">
-          <button type="button" class="navidad-talla-card" data-kumino-size="2" data-color="Verde" data-promo-price="33.00" data-regular-price="46.20" aria-pressed="false">
-            <strong>Talla 2</strong>
-            <span class="navidad-precio-regular">S/ 46.20</span>
-            <span class="navidad-precio-promo">S/ 33.00</span>
-            <span class="navidad-ahorro">Ahorras S/ 13.20</span>
-          </button>
-          <button type="button" class="navidad-talla-card" data-kumino-size="3" data-color="Verde" data-promo-price="35.00" data-regular-price="49.00" aria-pressed="false">
-            <strong>Talla 3</strong>
-            <span class="navidad-precio-regular">S/ 49.00</span>
-            <span class="navidad-precio-promo">S/ 35.00</span>
-            <span class="navidad-ahorro">Ahorras S/ 14.00</span>
-          </button>
-          <button type="button" class="navidad-talla-card" data-kumino-size="4" data-color="Verde" data-promo-price="36.00" data-regular-price="50.40" aria-pressed="false">
-            <strong>Talla 4</strong>
-            <span class="navidad-precio-regular">S/ 50.40</span>
-            <span class="navidad-precio-promo">S/ 36.00</span>
-            <span class="navidad-ahorro">Ahorras S/ 14.40</span>
-          </button>
-        </div>
-        <span class="navidad-aviso-precio">Los precios varían según la talla.</span>
-      </section>
+<section class="navidad-producto-seccion">
+  <h2>Tallas y precios</h2>
+  <div class="navidad-tallas-precios">
+
+    <!-- TALLA 2 -->
+    <button type="button" class="navidad-talla-card"
+      data-kumino-size="2" data-color="Verde"
+      data-promo-price="33.00" data-regular-price="46.20"
+      aria-pressed="false">
+      <strong>Talla 2</strong>
+      <span class="navidad-precio-regular">S/ 46.20</span>
+      <span class="navidad-precio-promo">S/ 33.00</span>
+      <span class="navidad-ahorro">Ahorras S/ 13.20</span>
+    </button>
+
+    <!-- TALLA 3 - AGOTADA -->
+    <button type="button" class="navidad-talla-card agotada"
+      data-kumino-size="3" data-color="Verde"
+      data-promo-price="35.00" data-regular-price="49.00"
+      aria-pressed="false" disabled>
+      <strong>Talla 3</strong>
+      <span class="navidad-precio-regular">S/ 49.00</span>
+      <span class="navidad-precio-promo">S/ 35.00</span>
+      <span class="navidad-ahorro">AGOTADO</span>
+    </button>
+
+    <!-- TALLA 4 -->
+    <button type="button" class="navidad-talla-card"
+      data-kumino-size="4" data-color="Verde"
+      data-promo-price="36.00" data-regular-price="50.40"
+      aria-pressed="false">
+      <strong>Talla 4</strong>
+      <span class="navidad-precio-regular">S/ 50.40</span>
+      <span class="navidad-precio-promo">S/ 36.00</span>
+      <span class="navidad-ahorro">Ahorras S/ 14.40</span>
+    </button>
+
+  </div>
+  <span class="navidad-aviso-precio">Los precios varían según la talla.</span>
+</section>
 
       <section class="navidad-producto-seccion">
         <h2>Características</h2>
