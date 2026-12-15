@@ -5841,13 +5841,14 @@ body.kumino-menu-lock {
     overflow: hidden !important;
 }
 
-/* Tallas agotadas: efecto visual */
+/* ESTILO DE TALLA AGOTADA KÚMINO */
 .navidad-talla-card.agotada,
-.navidad-talla-card:disabled {
-    opacity: 0.62;
-    background: rgba(245, 234, 221, 0.65) !important;
-    border: 1px dashed rgba(160, 145, 125, 0.35) !important;
-    box-shadow: inset 0 1px 5px rgba(100, 80, 50, 0.08);
-    cursor: not-allowed;
+.navidad-talla-card.agotada:disabled {
+    opacity: 0.62 !important;
+    background: #F0E2CF !important;
+    border: 1px dashed #C9B9A3 !important;
+    box-shadow: inset 0 2px 8px rgba(100, 75, 45, 0.12) !important;
+    filter: saturate(0.75);
+    cursor: not-allowed !important;
     pointer-events: none;
 }
